@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pirate Islands</title>
+<meta name="description" content="Sail your ship round the island, dock, and let your crew storm the skeleton fort. Free for Android and Windows, with the first five islands in the browser.">
+<meta property="og:title" content="Pirate Islands">
+<meta property="og:description" content="Sail, dock, and let your crew storm the skeleton fort. Free for Android and Windows, with the first five islands in the browser.">
+<meta property="og:image" content="https://parralax-division.github.io/pirate-islands/hero.jpg">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Pirata;src:url(pirata.ttf);font-display:swap}
+:root{color-scheme:light;--sea:#0b5563;--deep:#07343e;--sand:#f6dfa6;--ink:#2b1a10;--red:#a92330;--foam:#e9f7f4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--foam);font:17px/1.55 "Trebuchet MS","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Pirata,"Trebuchet MS",serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,50px);margin-bottom:.45em}
+h3{font-size:28px;margin-bottom:.3em}
+a{color:inherit}
+img{max-width:100%;display:block}
+section,footer{padding:clamp(34px,5vw,72px) max(5vw,18px)}
+.in{max-width:1180px;margin:0 auto}
+.hero{padding:0;display:flex;flex-direction:column-reverse;background:var(--sand);color:var(--ink)}
+.hero img{width:100%;height:min(70vh,56.25vw);min-height:360px;object-fit:cover;object-position:22% 60%}
+.hero div{width:100%;max-width:1280px;margin:0 auto;padding:22px max(5vw,18px) 20px;display:flex;flex-wrap:wrap;align-items:end;gap:6px 40px}
+.hero h1{font-size:clamp(52px,8.6vw,112px);line-height:.86}
+.hero p{font-size:clamp(17px,1.7vw,22px);max-width:22em;margin:0}
+.get{background:var(--red)}
+.get .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.get a{display:block;background:var(--sand);color:var(--ink);text-decoration:none;border-radius:10px;padding:18px 22px;box-shadow:0 6px 0 #6f121d;font-size:15px}
+.get a:hover{background:#ffedbd}.get a:active{transform:translateY(4px);box-shadow:0 2px 0 #6f121d}
+.get b{display:block;font:400 32px/1.1 Pirata,serif}
+a:focus-visible,video:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.get p{grid-column:1/-1;margin:6px 0 0}
+.film .in{max-width:1080px}
+.film video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
+.how{background:var(--sand);color:var(--ink)}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.how img{border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:14px}
+.how p{margin:0}
+.new{background:var(--sea)}
+.new .in,.put .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.new img{border-radius:10px}
+.go{display:inline-block;margin-top:10px;background:var(--sand);color:var(--ink);text-decoration:none;border-radius:10px;padding:14px 22px;box-shadow:0 6px 0 var(--deep);font-size:15px}
+.go:hover{background:#ffedbd}.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
+.go b{display:block;font:400 28px/1.1 Pirata,serif}
+ul{padding-left:1.1em;margin:0}li{margin-bottom:.5em}
+.put .in{align-items:start}
+footer{background:#052830;font-size:15px}
+footer p{max-width:70ch;margin:0 0 .6em}
+@media(max-width:760px){
+.hero img{height:58vh;object-position:17% 50%}
+.get .in,.how ol,.new .in,.put .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <img src="hero.jpg" alt="A pirate ship with a red and white sail in front of an island with a skull fort">
+  <div><h1>Pirate Islands</h1><p>Sail round the island, dock at a jetty, and let your crew storm the skeleton fort.</p></div>
+</section>
+
+<section class="get"><div class="in">
+  <a href="play/"><b>Try it here</b>The first 5 islands, in the browser</a>
+  <a href="https://github.com/Parralax-Division/pirate-islands/releases/latest/download/PirateIslands.apk"><b>Android</b>The full game<span id="mb"></span></a>
+  <a href="https://github.com/Parralax-Division/pirate-islands/releases/latest/download/PirateIslands_Windows.zip"><b>Windows</b>The full game, unzip and play</a>
+  <p>Newest version: <span id="version">2.3</span>. The game is free. It tells you by itself when a newer one is out.</p>
+</div></section>
+
+<section class="film"><div class="in">
+  <h2>Watch the trailer</h2>
+  <video controls playsinline preload="none" poster="trailer.jpg" aria-label="Trailer of Pirate Islands, 77 seconds"><source src="trailer.mp4" type="video/mp4"></video>
+</div></section>
+
+<section class="how"><div class="in">
+  <h2>How a raid goes</h2>
+  <ol>
+    <li><img src="sail.jpg" alt="The ship beside a jetty"><h3>Sail and dock</h3><p>Slide your finger, or hold A or D. Let go near a jetty and the crew runs ashore.</p></li>
+    <li><img src="gates.jpg" alt="Crew running through a gate that doubles them"><h3>Pick the right gates</h3><p>Green and blue gates make more crew. Red gates cost you some.</p></li>
+    <li><img src="island.jpg" alt="An island with paths, gates and a skull fort"><h3>Take the fort</h3><p>Tap the island to fire the cannon and clear the way. Win before night falls.</p></li>
+  </ol>
+</div></section>
+
+<section class="new"><div class="in">
+  <img src="ships.jpg" alt="A long man o' war with a skull on its dark sail, two big cannons and a crew on deck">
+  <div>
+    <h2>What's new</h2>
+    <ul>
+      <li>The Thunder Cannon throws real lightning. It jumps from skeleton to skeleton.</li>
+      <li>Hands with fingers and new faces for the whole crew, the skeletons and the sharks.</li>
+      <li>The gun crews load every cannon like real people.</li>
+      <li>The crowd keeps its distance, and sailors bump shoulders on the run.</li>
+      <li>The browser has the first 5 islands. All 10, with every ship, crew and cannon, are in the download.</li>
+    </ul>
+    <a class="go" href="patch/"><b>Watch the 2.4 video</b>And read everything that changed</a>
+  </div>
+</div></section>
+
+<section class="put"><div class="in">
+  <div><h2>Put it on your phone</h2>
+    <ul>
+      <li>Tap Android above and open the file when it is there.</li>
+      <li>Android asks if your browser may install apps. Allow it, then tap Install.</li>
+      <li>You already have the game? Install over it. Do not remove the old one first, or your progress is gone.</li>
+    </ul></div>
+  <div><h2>Put it on your computer</h2>
+    <ul>
+      <li>Unzip the whole folder, then start PirateIslands.exe.</li>
+      <li>Windows does not know small games like this one and may show a warning. The game is not signed by a company.</li>
+      <li>No Windows and no Android? Play the first 5 islands here in the browser.</li>
+    </ul></div>
+</div></section>
+
+<footer><div class="in">
+  <p>Pirate Islands is a student project by Parallax Division for the course CG223 Game Programming, made with Unity. &copy; 2026 Parallax Division, all rights reserved. You may play it for free, but not copy it or hand it in as your own.</p>
+  <p>The people who made the models, sounds and fonts are named in the game: main menu, info button. The font of the title is Pirata One (<a href="pirata-OFL.txt">SIL Open Font License</a>).</p>
+</div></footer>
+
+<script>
+// The same small file the game reads: line 1 = version, line 2 = megabytes
+fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+  const l=t.split('\n').map(x=>x.trim());
+  if(/^\d+\.\d+/.test(l[0]))document.getElementById('version').textContent=l[0];
+  if(/^\d+$/.test(l[1]||''))document.getElementById('mb').textContent=', '+l[1]+' MB';
+}).catch(()=>{});
+</script>
+</body>
+</html>
